@@ -1,0 +1,29 @@
+
+.PHONY: help venv install lint test run-backend notebook clean
+
+help:
+	@echo Commandes disponibles :
+	@echo   make venv          - Cree le venv
+	@echo   make install       - Installe les dependances
+	@echo   make test          - Lance pytest
+	@echo   make run-backend   - Demarre FastAPI
+	@echo   make notebook      - Lance Jupyter
+
+venv:
+	python -m venv .venv
+
+install:
+	pip install --upgrade pip
+	pip install -r requirements.txt
+
+test:
+	pytest tests/ -v
+
+run-backend:
+	uvicorn backend.app.main:app --reload --port 8000
+
+notebook:
+	jupyter notebook
+
+clean:
+	Remove-Item -Recurse -Force -ErrorAction SilentlyContinue __pycache__, .pytest_cache, .ruff_cache

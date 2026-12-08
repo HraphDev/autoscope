@@ -1,0 +1,68 @@
+@'
+# ========== Python ==========
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+ENV/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.mypy_cache/
+.ruff_cache/
+
+# ========== Jupyter ==========
+*.ipynb~/
+.ipynb_checkpoints/
+
+# ========== Data (volumineux / sensible) ==========
+data/raw/*
+data/interim/*
+data/processed/*
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+
+# ========== Modèles entraînés ==========
+models/*
+!models/.gitkeep
+
+# ========== Secrets / config ==========
+.env
+.env.local
+*.key
+*.pem
+
+# ========== Node / Frontend ==========
+node_modules/
+frontend/dist/
+frontend/build/
+npm-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# ========== OS ==========
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ========== IDE ==========
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ========== Docker ==========
+*.log
+
+# ========== Tests / coverage ==========
+.coverage
+htmlcov/
+.coverage.*
+'@ | Out-File -FilePath .gitignore -Encoding UTF8
+
+Write-Host "✅ .gitignore créé" -ForegroundColor Green
