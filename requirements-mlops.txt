@@ -4,3 +4,4 @@ dvc==3.51.2
 evidently==0.4.29
 prefect==2.20.3
 prometheus-fastapi-instrumentator==7.0.0
+anyio==4.6.2

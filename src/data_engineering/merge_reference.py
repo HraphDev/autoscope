@@ -61,12 +61,13 @@ def merge_with_reference(cars, ref):
         cars["manufacturer_canonical"] = cars["manufacturer"]
         log.append("Mapping marques vide — manufacturer_canonical = manufacturer")
 
-    # 3. Jointure modèle (si dispo)
+        # 3. Jointure modèle (dédupliquée : 1 seul enregistrement par make_key + model_key)
     if ref is not None and {"make_key", "make", "model"}.issubset(ref.columns):
-        ref_small = ref[["make_key", "make", "model"]].drop_duplicates().copy()
+        ref_small = ref[["make_key", "make", "model"]].drop_duplicates(subset=["make_key", "model"]).copy()
         ref_small.columns = ["manufacturer_key", "manufacturer_canonical_ref", "model_canonical"]
         ref_small["manufacturer_key"] = ref_small["manufacturer_key"].str.lower().str.strip()
         ref_small["model_key"] = ref_small["model_canonical"].str.lower().str.strip()
+        ref_small = ref_small.drop_duplicates(subset=["manufacturer_key", "model_key"], keep="first")
 
         cars["model_key"] = cars["model"].str.lower().str.strip()
         cars = cars.merge(
