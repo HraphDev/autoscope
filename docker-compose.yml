@@ -1,0 +1,116 @@
+﻿services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: autoscope-postgres
+    environment:
+      POSTGRES_DB: autoscope
+      POSTGRES_USER: autoscope_user
+      POSTGRES_PASSWORD: autoscope_2025
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U autoscope_user -d autoscope"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - autoscope-net
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.14.1
+    container_name: autoscope-mlflow
+    command: >
+      mlflow server
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --default-artifact-root /mlflow/artifacts
+      --host 0.0.0.0
+      --port 5000
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlflow_data:/mlflow
+    networks:
+      - autoscope-net
+
+  prefect-server:
+    image: prefecthq/prefect:2.20.3-python3.11
+    container_name: autoscope-prefect
+    command: prefect server start --host 0.0.0.0
+    ports:
+      - "4200:4200"
+    environment:
+      PREFECT_API_URL: http://prefect-server:4200/api
+    networks:
+      - autoscope-net
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: autoscope-backend
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://autoscope_user:autoscope_2025@postgres:5432/autoscope
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      PREFECT_API_URL: http://prefect-server:4200/api
+      MODEL_PATH: /app/models/price_model.joblib
+    volumes:
+      - ./models:/app/models
+      - ./data:/app/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mlflow:
+        condition: service_started
+    networks:
+      - autoscope-net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: autoscope-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - autoscope-net
+
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    container_name: autoscope-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - backend
+    networks:
+      - autoscope-net
+
+  grafana:
+    image: grafana/grafana:11.1.0
+    container_name: autoscope-grafana
+    ports:
+      - "3001:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    volumes:
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    networks:
+      - autoscope-net
+
+volumes:
+  pgdata:
+  mlflow_data:
+  grafana_data:
+
+networks:
+  autoscope-net:
+    driver: bridge
