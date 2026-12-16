@@ -25,3 +25,42 @@
 | XGBoost | Meilleur sur données tabulaires |
 | Docker Compose | Reproductibilité 3 services |
 
+
+
+                        ┌──────────────────────────┐
+                        │      GitHub Actions      │
+                        │  lint · pytest · Pandera │
+                        │  DVC pull · Docker build │
+                        └────────────┬─────────────┘
+                                     │
+┌────────────────────────────────────▼────────────────────────────────────┐
+│                          DVC (Data Versioning)                          │
+│  cars.csv · vehicles_ref/ · parts/ · data/processed/ · models/          │
+└────────────────────────────────────┬────────────────────────────────────┘
+                                     │
+┌────────────────────────────────────▼────────────────────────────────────┐
+│                      Prefect (Orchestration DAG)                        │
+│  ingest → validate(Pandera) → clean/merge → load PostgreSQL → train     │
+└───────────────┬───────────────────────────────────────┬─────────────────┘
+                │                                       │
+                ▼                                       ▼
+     ┌─────────────────────┐                 ┌─────────────────────┐
+     │   MLflow Tracking   │                 │   MLflow Registry   │
+     │  runs, params,      │  ───────────►   │  Staging → Prod     │
+     │  métriques, plots   │                 │  price_model vX     │
+     └─────────────────────┘                 └──────────┬──────────┘
+                                                       │
+                                                       ▼
+┌─────────────────────┐   ┌────────────────────┐   ┌────────────────────┐
+│   Feast (option)    │   │   PostgreSQL       │   │   FastAPI          │
+│  FeatureViews       │   │ cars, parts, ref,  │   │  /predict-price    │
+│  vehicle_age...     │   │ runs, predictions  │   │  /parts/compat...  │
+└─────────────────────┘   └────────────────────┘   │  /metrics          │
+                                                    └─────────┬──────────┘
+                                                              │
+                          ┌───────────────────────────────────┼───────────────────┐
+                          ▼                                   ▼                   ▼
+                 ┌─────────────────┐                 ┌─────────────────┐  ┌──────────────┐
+                 │   React + Vite  │                 │   Prometheus    │  │  Evidently   │
+                 │   Frontend UI   │                 │   + Grafana     │  │  Data Drift  │
+                 └─────────────────┘                 └─────────────────┘  └──────────────┘

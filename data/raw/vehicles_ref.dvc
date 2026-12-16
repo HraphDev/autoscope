@@ -1,0 +1,6 @@
+outs:
+- md5: b4ccf119d455af4094c82378159f124b.dir
+  size: 96182570
+  nfiles: 8
+  hash: md5
+  path: vehicles_ref

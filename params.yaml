@@ -1,0 +1,47 @@
+﻿data:
+  cars_raw: data/raw/cars.csv
+  cars_clean: data/processed/cars_clean.csv
+  parts_dir: data/raw/parts
+  vehicles_ref_dir: data/raw/vehicles_ref
+
+cleaning:
+  min_price: 500
+  max_price: 500000
+  min_year: 1990
+  max_year: 2026
+  max_mileage: 500000
+  drop_exact_duplicates: true
+
+features:
+  current_year: 2026
+  target: price
+  drop_leakage_columns:
+    - price_drop
+    - driver_reviews_num
+    - driver_rating
+
+training:
+  test_size: 0.2
+  val_size: 0.1
+  random_state: 42
+  cv_folds: 5
+  models:
+    - linear_regression
+    - decision_tree
+    - random_forest
+    - xgboost
+  xgboost:
+    n_estimators: 300
+    max_depth: 8
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+
+mlflow:
+  tracking_uri: http://localhost:5000
+  experiment_name: autoscope_price_prediction
+  registered_model_name: autoscope_price_model
+
+postgres:
+  cars_table: cars
+  predictions_log_table: predictions_log

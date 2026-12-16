@@ -1,0 +1,4 @@
+scrapling[fetchers]==0.5.4
+openpyxl==3.1.5
+certifi>=2026.10.19
+protego>=0.7.0

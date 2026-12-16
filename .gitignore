@@ -66,3 +66,21 @@ htmlcov/
 '@ | Out-File -FilePath .gitignore -Encoding UTF8
 
 Write-Host "âœ… .gitignore crÃ©Ã©" -ForegroundColor Green
+# ========== DVC ==========
+.dvc/cache/
+.dvc/tmp/
+
+# ========== DVC ==========
+.dvc/cache/
+.dvc/tmp/
+
+# ========== Autoriser les fichiers DVC à être versionnés ==========
+!data/raw/*.dvc
+!data/raw/**/*.dvc
+!data/raw/.gitignore
+
+# ========== Autoriser les fichiers DVC dans processed/interim ==========
+!data/processed/*.dvc
+!data/processed/**/*.dvc
+!data/interim/*.dvc
+!data/interim/**/*.dvc

@@ -1,0 +1,6 @@
+outs:
+- md5: 924a4cc01cd426307501ad1a225e7df7.dir
+  size: 137837941
+  nfiles: 29
+  hash: md5
+  path: parts
