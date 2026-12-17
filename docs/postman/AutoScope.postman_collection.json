@@ -1,0 +1,212 @@
+﻿{
+  "info": {
+    "_postman_id": "autoscope-collection-v1",
+    "name": "AutoScope API",
+    "description": "Collection Postman pour tester les endpoints AutoScope (M1 à M5)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health & Monitoring",
+      "item": [
+        {
+          "name": "GET /health",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('status 200', () => pm.response.to.have.status(200));",
+                "pm.test('body has status=ok', () => { const j = pm.response.json(); pm.expect(j.status).to.eql('ok'); });"
+              ]
+            }
+          }],
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{base_url}}/health", "host": ["{{base_url}}"], "path": ["health"]}
+          }
+        },
+        {
+          "name": "GET /metrics",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('status 200', () => pm.response.to.have.status(200));",
+                "pm.test('contains prometheus text', () => { pm.expect(pm.response.text()).to.include('# HELP'); });"
+              ]
+            }
+          }],
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{base_url}}/metrics", "host": ["{{base_url}}"], "path": ["metrics"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "M1 — Price Prediction",
+      "item": [
+        {
+          "name": "POST /predict-price (Toyota Corolla 2019)",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('status 200', () => pm.response.to.have.status(200));",
+                "pm.test('has price_usd', () => { const j = pm.response.json(); pm.expect(j).to.have.property('price_usd'); pm.expect(j.price_usd).to.be.a('number'); });"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"manufacturer\": \"Toyota\",\n  \"model\": \"Corolla\",\n  \"year\": 2019,\n  \"mileage\": 60000,\n  \"fuel_type\": \"Gasoline\",\n  \"transmission\": \"Automatic\",\n  \"drivetrain\": \"FWD\"\n}"},
+            "url": {"raw": "{{base_url}}/predict-price", "host": ["{{base_url}}"], "path": ["predict-price"]}
+          }
+        },
+        {
+          "name": "POST /predict-price (invalid year -> 422)",
+          "event": [{
+            "listen": "test",
+            "script": {"exec": ["pm.test('status 422', () => pm.response.to.have.status(422));"]}
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"manufacturer\": \"Toyota\",\n  \"model\": \"Corolla\",\n  \"year\": 1850,\n  \"mileage\": 60000\n}"},
+            "url": {"raw": "{{base_url}}/predict-price", "host": ["{{base_url}}"], "path": ["predict-price"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "M2 — Market Analysis",
+      "item": [
+        {
+          "name": "GET /market/statistics",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{base_url}}/market/statistics", "host": ["{{base_url}}"], "path": ["market", "statistics"]}
+          }
+        },
+        {
+          "name": "GET /market/median-price?make=Toyota",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{base_url}}/market/median-price?make=Toyota", "host": ["{{base_url}}"], "path": ["market", "median-price"], "query": [{"key": "make", "value": "Toyota"}]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "M3 — Car Recommendation",
+      "item": [
+        {
+          "name": "GET /recommendations (budget 20k, Toyota, 2018+)",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('status 200', () => pm.response.to.have.status(200));",
+                "pm.test('has results array', () => { const j = pm.response.json(); pm.expect(j).to.have.property('results'); pm.expect(j.results).to.be.an('array'); });"
+              ]
+            }
+          }],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/recommendations?budget=20000&make=Toyota&year_min=2018&mileage_max=80000",
+              "host": ["{{base_url}}"],
+              "path": ["recommendations"],
+              "query": [
+                {"key": "budget", "value": "20000"},
+                {"key": "make", "value": "Toyota"},
+                {"key": "year_min", "value": "2018"},
+                {"key": "mileage_max", "value": "80000"}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "M4 — Good Deal Detection",
+      "item": [
+        {
+          "name": "POST /good-deal",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"manufacturer\": \"Toyota\",\n  \"model\": \"Corolla\",\n  \"year\": 2019,\n  \"mileage\": 60000,\n  \"listed_price\": 15000\n}"},
+            "url": {"raw": "{{base_url}}/good-deal", "host": ["{{base_url}}"], "path": ["good-deal"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "M5 — Spare Parts",
+      "item": [
+        {
+          "name": "GET /parts/search?q=oil+filter",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{base_url}}/parts/search?q=oil+filter", "host": ["{{base_url}}"], "path": ["parts", "search"], "query": [{"key": "q", "value": "oil filter"}]}
+          }
+        },
+        {
+          "name": "GET /parts/compatibility?make=Toyota&model=Corolla&year=2019",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('status 200', () => pm.response.to.have.status(200));",
+                "pm.test('has compatible parts', () => { const j = pm.response.json(); pm.expect(j).to.have.property('parts'); });"
+              ]
+            }
+          }],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/parts/compatibility?make=Toyota&model=Corolla&year=2019",
+              "host": ["{{base_url}}"],
+              "path": ["parts", "compatibility"],
+              "query": [
+                {"key": "make", "value": "Toyota"},
+                {"key": "model", "value": "Corolla"},
+                {"key": "year", "value": "2019"}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Référentiel — Véhicules dynamiques",
+      "item": [
+        {
+          "name": "GET /vehicles/makes?market=MA",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{base_url}}/vehicles/makes?market=MA", "host": ["{{base_url}}"], "path": ["vehicles", "makes"], "query": [{"key": "market", "value": "MA"}]}
+          }
+        },
+        {
+          "name": "GET /vehicles/models?market=MA&make=renault",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/vehicles/models?market=MA&make=renault",
+              "host": ["{{base_url}}"],
+              "path": ["vehicles", "models"],
+              "query": [
+                {"key": "market", "value": "MA"},
+                {"key": "make", "value": "renault"}
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [{"key": "base_url", "value": "http://localhost:8000"}]
+}
