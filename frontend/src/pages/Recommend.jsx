@@ -1,4 +1,4 @@
-﻿import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback } from "react";
 import {
   Alert, Box, Button, Card, Chip, CircularProgress, Collapse,
   Grid, Stack, TextField, Typography,
@@ -106,7 +106,7 @@ export default function Recommend() {
               sx={{
                 py: 2.2, height: "auto",
                 bgcolor: active ? "rgba(139,92,246,0.30)" : "rgba(139,92,246,0.10)",
-                color: active ? "#fff" : "#C4B5FD",
+                color: active ? "#fff" : "var(--soft)",
                 border: `1px solid ${active ? "rgba(139,92,246,0.6)" : "rgba(139,92,246,0.3)"}`,
                 fontWeight: 600, cursor: "pointer", fontSize: 12,
                 "&:hover": { bgcolor: "rgba(139,92,246,0.25)" },
@@ -161,28 +161,28 @@ export default function Recommend() {
         </Stack>
 
         <Grid container spacing={2} sx={{ position: "relative" }}>
-          <Grid item xs={12} sm={6} md={3}>
+          <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <TextField fullWidth label="Budget max ($)" name="budget" type="number"
               value={filters.budget} onChange={handleChange} size="small" />
           </Grid>
-          <Grid item xs={12} sm={6} md={3}>
+          <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <TextField fullWidth label="Marque (optionnel)" name="make"
               value={filters.make} onChange={handleChange} size="small"
               placeholder="Toyota, BMW…" />
           </Grid>
-          <Grid item xs={12} sm={6} md={3}>
+          <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <TextField fullWidth label="Année min" name="year_min" type="number"
               value={filters.year_min} onChange={handleChange} size="small" />
           </Grid>
-          <Grid item xs={12} sm={6} md={3}>
+          <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <TextField fullWidth label="Kilométrage max (mi)" name="mileage_max" type="number"
               value={filters.mileage_max} onChange={handleChange} size="small" />
           </Grid>
 
-          <Grid item xs={12}>
+          <Grid size={{ xs: 12 }}>
             <Collapse in={showAdvanced}>
               <Grid container spacing={2}>
-                <Grid item xs={12} sm={6}>
+                <Grid size={{ xs: 12, sm: 6 }}>
                   <TextField fullWidth select label="Carburant" name="fuel_type"
                     value={filters.fuel_type} onChange={handleChange} size="small"
                     SelectProps={{ native: true }}>
@@ -191,7 +191,7 @@ export default function Recommend() {
                     ))}
                   </TextField>
                 </Grid>
-                <Grid item xs={12} sm={6}>
+                <Grid size={{ xs: 12, sm: 6 }}>
                   <TextField fullWidth select label="Transmission" name="transmission"
                     value={filters.transmission} onChange={handleChange} size="small"
                     SelectProps={{ native: true }}>
@@ -204,7 +204,7 @@ export default function Recommend() {
             </Collapse>
           </Grid>
 
-          <Grid item xs={12}>
+          <Grid size={{ xs: 12 }}>
             <Button variant="contained" size="large"
               startIcon={loading ? <CircularProgress size={18} color="inherit" /> : <AutoAwesomeRoundedIcon />}
               onClick={() => fetch()} disabled={loading}
@@ -228,7 +228,7 @@ export default function Recommend() {
               "& .MuiChip-icon": { color: "#10B981" },
             }} />
           <Chip label={`Prix moyen · $${stats.avgPrice.toLocaleString()}`}
-            sx={{ bgcolor: "rgba(139,92,246,0.15)", color: "#C4B5FD",
+            sx={{ bgcolor: "rgba(139,92,246,0.15)", color: "var(--soft)",
                   fontWeight: 600, border: "1px solid rgba(139,92,246,0.3)" }} />
           <Chip label={`Min · $${stats.minPrice.toLocaleString()}`}
             sx={{ bgcolor: "rgba(59,130,246,0.15)", color: "#60A5FA",
@@ -243,7 +243,7 @@ export default function Recommend() {
       {loading ? (
         <Grid container spacing={2}>
           {Array.from({ length: 8 }).map((_, i) => (
-            <Grid item xs={12} sm={6} md={4} lg={3} key={i}>
+            <Grid size={{ xs: 12, sm: 6, md: 4, lg: 3 }} key={i}>
               <Box className="skeleton" sx={{ height: 210, borderRadius: 3 }} />
             </Grid>
           ))}
@@ -251,8 +251,8 @@ export default function Recommend() {
       ) : rows.length === 0 ? (
         <Card sx={{
           p: 5, textAlign: "center",
-          border: "1px dashed rgba(255,255,255,0.15)",
-          background: "rgba(255,255,255,0.02)",
+          border: "1px dashed rgba(var(--ink),0.15)",
+          background: "rgba(var(--ink),0.02)",
         }}>
           <AutoAwesomeRoundedIcon sx={{ fontSize: 56, color: "rgba(139,92,246,0.4)", mb: 2 }} />
           <Typography variant="h6" fontWeight={700}>Aucune recommandation</Typography>
@@ -270,7 +270,7 @@ export default function Recommend() {
             const isTop = i < 3;
             const rankColors = ["#F59E0B", "#94A3B8", "#92400E"];
             return (
-              <Grid item xs={12} sm={6} md={4} lg={3} key={car.car_id}>
+              <Grid size={{ xs: 12, sm: 6, md: 4, lg: 3 }} key={car.car_id}>
                 <Card sx={{
                   p: 2.5, height: 210, display: "flex", flexDirection: "column",
                   position: "relative", overflow: "hidden",
@@ -313,9 +313,9 @@ export default function Recommend() {
 
                   <Stack direction="row" spacing={0.5} sx={{ mb: 1.5, flexWrap: "wrap" }} useFlexGap>
                     <Chip label={car.year} size="small"
-                      sx={{ bgcolor: "rgba(255,255,255,0.06)", fontSize: 10, height: 20, fontWeight: 600 }} />
+                      sx={{ bgcolor: "rgba(var(--ink),0.06)", fontSize: 10, height: 20, fontWeight: 600 }} />
                     <Chip label={`${Math.round(car.mileage / 1000)}k mi`} size="small"
-                      sx={{ bgcolor: "rgba(255,255,255,0.06)", fontSize: 10, height: 20, fontWeight: 600 }} />
+                      sx={{ bgcolor: "rgba(var(--ink),0.06)", fontSize: 10, height: 20, fontWeight: 600 }} />
                     {car.fuel_type && car.fuel_type !== "Unknown" && (
                       <Chip label={car.fuel_type} size="small"
                         sx={{ bgcolor: "rgba(99,102,241,0.15)", color: "#A78BFA",

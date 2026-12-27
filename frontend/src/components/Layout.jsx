@@ -1,3 +1,4 @@
+import { useThemeMode } from "../ThemeMode";
 import { NavLink, Outlet } from "react-router-dom";
 import { AppBar, Toolbar, Typography, Box, Button } from "@mui/material";
 import DirectionsCarRounded from "@mui/icons-material/DirectionsCarRounded";
@@ -14,6 +15,7 @@ const NAV = [
 ];
 
 export default function Layout() {
+  const { mode, toggle } = useThemeMode();
   return (
     <Box sx={{ minHeight: "100vh", display: "flex", flexDirection: "column", width: "100%", maxWidth: "none" }}>
       <AppBar
@@ -21,7 +23,7 @@ export default function Layout() {
         color="transparent"
         elevation={0}
         sx={{
-          backgroundColor: "rgba(10,12,22,0.72)",
+          backgroundColor: "var(--bar)",
           backdropFilter: "blur(14px)",
           borderBottom: `1px solid ${colors.line}`,
         }}
@@ -61,6 +63,9 @@ export default function Layout() {
               </Button>
             ))}
           </Box>
+          <Button onClick={toggle} color="inherit" aria-label="Changer de thème" sx={{ minWidth: 40, fontSize: 20 }}>
+            {mode === "dark" ? "☀️" : "🌙"}
+          </Button>
         </Toolbar>
       </AppBar>
 

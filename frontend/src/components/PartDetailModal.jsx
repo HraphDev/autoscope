@@ -1,4 +1,4 @@
-﻿import {
+import {
   Box, Chip, Dialog, DialogContent, DialogTitle, IconButton,
   Stack, Typography, Divider, Button,
 } from "@mui/material";
@@ -50,7 +50,7 @@ export default function PartDetailModal({ part, open, onClose, mode = "search" }
       fullWidth
       PaperProps={{
         sx: {
-          background: "rgba(20,24,40,0.98)",
+          background: "var(--pop)",
           backdropFilter: "blur(20px)",
           border: `1px solid ${accent}40`,
           borderRadius: 3,
@@ -91,13 +91,13 @@ export default function PartDetailModal({ part, open, onClose, mode = "search" }
             </Typography>
           </Box>
           <IconButton onClick={onClose} size="small"
-            sx={{ color: "text.secondary", "&:hover": { color: "text.primary", bgcolor: "rgba(255,255,255,0.05)" } }}>
+            sx={{ color: "text.secondary", "&:hover": { color: "text.primary", bgcolor: "rgba(var(--ink),0.05)" } }}>
             <CloseRoundedIcon />
           </IconButton>
         </Stack>
       </DialogTitle>
 
-      <Divider sx={{ borderColor: "rgba(255,255,255,0.08)", mx: 3 }} />
+      <Divider sx={{ borderColor: "rgba(var(--ink),0.08)", mx: 3 }} />
 
       <DialogContent sx={{ pt: 2.5, position: "relative" }}>
         <Stack spacing={1.5}>
@@ -110,8 +110,8 @@ export default function PartDetailModal({ part, open, onClose, mode = "search" }
               spacing={2}
               sx={{
                 p: 1.5, borderRadius: 2,
-                bgcolor: "rgba(255,255,255,0.03)",
-                border: "1px solid rgba(255,255,255,0.06)",
+                bgcolor: "rgba(var(--ink),0.03)",
+                border: "1px solid rgba(var(--ink),0.06)",
               }}
             >
               <Typography variant="caption" color="text.secondary"

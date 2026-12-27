@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import {
   Alert, Box, Button, Card, CardContent, Chip, CircularProgress,
   Grid, Stack, TextField, Typography,
@@ -63,7 +63,7 @@ export default function Predict() {
       />
 
       <Grid container spacing={3}>
-        <Grid item xs={12} md={7}>
+        <Grid size={{ xs: 12, md: 7 }}>
           <Card sx={{ p: 3 }}>
             <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 2 }}>
               <AutoAwesomeRoundedIcon sx={{ color: "#A78BFA" }} />
@@ -77,7 +77,7 @@ export default function Predict() {
                   key={t.label} label={`${t.emoji} ${t.label}`}
                   onClick={() => { setForm(t.form); setResult(null); }}
                   sx={{
-                    bgcolor: "rgba(139,92,246,0.12)", color: "#C4B5FD",
+                    bgcolor: "rgba(139,92,246,0.12)", color: "var(--soft)",
                     border: "1px solid rgba(139,92,246,0.3)",
                     "&:hover": { bgcolor: "rgba(139,92,246,0.25)" },
                     fontWeight: 600, cursor: "pointer",
@@ -88,12 +88,12 @@ export default function Predict() {
 
             <Grid container spacing={2}>
               {FIELDS.map(([name, label, type]) => (
-                <Grid item xs={12} sm={6} key={name}>
+                <Grid size={{ xs: 12, sm: 6 }} key={name}>
                   <TextField fullWidth label={label} name={name} type={type}
                     value={form[name]} onChange={handleChange} size="small" />
                 </Grid>
               ))}
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Button
                   variant="contained" size="large" fullWidth
                   startIcon={loading ? <CircularProgress size={18} color="inherit" /> : <BoltRoundedIcon />}
@@ -107,7 +107,7 @@ export default function Predict() {
           </Card>
         </Grid>
 
-        <Grid item xs={12} md={5}>
+        <Grid size={{ xs: 12, md: 5 }}>
           {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
 
           {result ? (
@@ -157,8 +157,8 @@ export default function Predict() {
           ) : !loading && (
             <Card sx={{
               p: 4, textAlign: "center",
-              border: "1px dashed rgba(255,255,255,0.12)",
-              background: "rgba(255,255,255,0.02)",
+              border: "1px dashed rgba(var(--ink),0.12)",
+              background: "rgba(var(--ink),0.02)",
             }}>
               <BoltRoundedIcon sx={{ fontSize: 56, color: "rgba(139,92,246,0.4)", mb: 1 }} />
               <Typography variant="h6" fontWeight={600}>Prêt à estimer</Typography>

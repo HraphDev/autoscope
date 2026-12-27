@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import {
   Alert, Box, Button, Card, Chip, Grid, Stack,
   Tab, Tabs, TextField, Typography, CircularProgress,
@@ -47,7 +47,7 @@ export default function Parts() {
   const renderSkeletonGrid = (n = 12) => (
     <Grid container spacing={2}>
       {Array.from({ length: n }).map((_, i) => (
-        <Grid item xs={12} sm={6} md={4} lg={3} key={i}>
+        <Grid size={{ xs: 12, sm: 6, md: 4, lg: 3 }} key={i}>
           <Box className="skeleton" sx={{ height: 130, borderRadius: 3 }} />
         </Grid>
       ))}
@@ -57,8 +57,8 @@ export default function Parts() {
   const renderEmpty = (icon, title, subtitle, color = "#8B5CF6") => (
     <Card sx={{
       p: 5, textAlign: "center",
-      border: "1px dashed rgba(255,255,255,0.15)",
-      background: "rgba(255,255,255,0.02)",
+      border: "1px dashed rgba(var(--ink),0.15)",
+      background: "rgba(var(--ink),0.02)",
     }}>
       <Box sx={{ color, mb: 2, "& svg": { fontSize: 56 } }}>{icon}</Box>
       <Typography variant="h6" fontWeight={700}>{title}</Typography>
@@ -169,7 +169,7 @@ export default function Parts() {
                   label={`${searchResults.length} pièces trouvées`}
                   size="small"
                   sx={{
-                    bgcolor: "rgba(139,92,246,0.15)", color: "#C4B5FD",
+                    bgcolor: "rgba(139,92,246,0.15)", color: "var(--soft)",
                     fontWeight: 600, border: "1px solid rgba(139,92,246,0.3)",
                   }}
                 />
@@ -178,16 +178,16 @@ export default function Parts() {
   {searchResults.slice(0, 24).map((p, i) => {
     const isFit = p.kind === "fitment";
     return (
-      <Grid item xs={12} sm={6} md={4} lg={3} key={i}>
+      <Grid size={{ xs: 12, sm: 6, md: 4, lg: 3 }} key={i}>
         <Card
           onClick={() => { setSelectedPart(p); setModalMode("search"); }}
           sx={{
             p: 2.5, height: 160, display: "flex", flexDirection: "column",
             cursor: "pointer", transition: "all 0.25s",
             background: isFit
-              ? "linear-gradient(135deg, rgba(16,185,129,0.06), rgba(255,255,255,0.02))"
-              : "rgba(255,255,255,0.03)",
-            border: isFit ? "1px solid rgba(16,185,129,0.2)" : "1px solid rgba(255,255,255,0.08)",
+              ? "linear-gradient(135deg, rgba(16,185,129,0.06), rgba(var(--ink),0.02))"
+              : "rgba(var(--ink),0.03)",
+            border: isFit ? "1px solid rgba(16,185,129,0.2)" : "1px solid rgba(var(--ink),0.08)",
             "&:hover": {
               borderColor: isFit ? "rgba(16,185,129,0.5)" : "rgba(139,92,246,0.4)",
               transform: "translateY(-3px)",
@@ -213,7 +213,7 @@ export default function Parts() {
             )}
             {p.oe_number && (
               <Chip label={`${isFit ? 'MANN' : 'OEM'} ${p.oe_number}`} size="small"
-                sx={{ bgcolor: "rgba(255,255,255,0.06)", color: "#94A3B8", fontSize: 10, height: 22 }} />
+                sx={{ bgcolor: "rgba(var(--ink),0.06)", color: "#94A3B8", fontSize: 10, height: 22 }} />
             )}
           </Stack>
         </Card>
@@ -305,14 +305,14 @@ export default function Parts() {
               </Stack>
               <Grid container spacing={2}>
                 {compatParts.slice(0, 24).map((p, i) => (
-                  <Grid item xs={12} sm={6} md={4} lg={3} key={i}>
+                  <Grid size={{ xs: 12, sm: 6, md: 4, lg: 3 }} key={i}>
                     <Card
                       onClick={() => { setSelectedPart(p); setModalMode("compat"); }}
                       sx={{
                       p: 2.5, height: 130, display: "flex", flexDirection: "column",
                       cursor: "pointer",
                       transition: "all 0.25s",
-                      background: "linear-gradient(135deg, rgba(16,185,129,0.06), rgba(255,255,255,0.02))",
+                      background: "linear-gradient(135deg, rgba(16,185,129,0.06), rgba(var(--ink),0.02))",
                       border: "1px solid rgba(16,185,129,0.2)",
                       "&:hover": {
                         borderColor: "rgba(16,185,129,0.5)",

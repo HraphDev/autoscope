@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import {
   Alert, Box, Button, Card, CardContent, Chip, CircularProgress,
   Dialog, DialogContent, Grid, IconButton, Stack, TextField, Typography,
@@ -71,14 +71,14 @@ export default function GoodDeal() {
       />
 
       <Grid container spacing={3}>
-        <Grid item xs={12}>
+        <Grid size={{ xs: 12 }}>
           <Card sx={{ p: 3 }}>
             <Typography variant="subtitle2" color="text.secondary" fontWeight={600} sx={{ mb: 2 }}>
               Véhicule et prix demandé
             </Typography>
             <Grid container spacing={2}>
               {FIELDS.map(([name, label, type]) => (
-                <Grid item xs={12} sm={6} md={3} key={name}>
+                <Grid size={{ xs: 12, sm: 6, md: 3 }} key={name}>
                   <TextField
                     fullWidth label={label} name={name} type={type}
                     value={form[name]} onChange={handleChange} size="small"
@@ -88,7 +88,7 @@ export default function GoodDeal() {
                   />
                 </Grid>
               ))}
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Button
                   variant="contained" size="large"
                   startIcon={loading ? <CircularProgress size={18} color="inherit" /> : <VerifiedRoundedIcon />}
@@ -113,7 +113,7 @@ export default function GoodDeal() {
         fullWidth
         PaperProps={{
           sx: {
-            background: "rgba(20,24,40,0.98)",
+            background: "var(--pop)",
             backdropFilter: "blur(20px)",
             borderRadius: 3,
             overflow: "hidden",
@@ -134,8 +134,8 @@ export default function GoodDeal() {
             {/* Header avec icône + verdict + bouton fermer */}
             <Box sx={{
               p: 3, position: "relative",
-              background: `linear-gradient(135deg, ${verdict.bg}, rgba(255,255,255,0.02))`,
-              borderBottom: "1px solid rgba(255,255,255,0.06)",
+              background: `linear-gradient(135deg, ${verdict.bg}, rgba(var(--ink),0.02))`,
+              borderBottom: "1px solid rgba(var(--ink),0.06)",
             }}>
               <Stack direction="row" alignItems="center" spacing={2}>
                 <Box sx={{
@@ -156,7 +156,7 @@ export default function GoodDeal() {
                   </Typography>
                 </Box>
                 <IconButton onClick={() => setOpen(false)} size="small"
-                  sx={{ color: "text.secondary", "&:hover": { color: "text.primary", bgcolor: "rgba(255,255,255,0.05)" } }}>
+                  sx={{ color: "text.secondary", "&:hover": { color: "text.primary", bgcolor: "rgba(var(--ink),0.05)" } }}>
                   <CloseRoundedIcon />
                 </IconButton>
               </Stack>
@@ -165,9 +165,9 @@ export default function GoodDeal() {
             <DialogContent sx={{ p: 3, position: "relative" }}>
               {/* Prix demandé vs estimé */}
               <Grid container spacing={2}>
-                <Grid item xs={6}>
-                  <Box sx={{ p: 2, borderRadius: 2, bgcolor: "rgba(255,255,255,0.04)",
-                    border: "1px solid rgba(255,255,255,0.06)" }}>
+                <Grid size={{ xs: 6 }}>
+                  <Box sx={{ p: 2, borderRadius: 2, bgcolor: "rgba(var(--ink),0.04)",
+                    border: "1px solid rgba(var(--ink),0.06)" }}>
                     <Typography variant="caption" color="text.secondary" fontWeight={600}>
                       PRIX DEMANDÉ
                     </Typography>
@@ -176,7 +176,7 @@ export default function GoodDeal() {
                     </Typography>
                   </Box>
                 </Grid>
-                <Grid item xs={6}>
+                <Grid size={{ xs: 6 }}>
                   <Box sx={{ p: 2, borderRadius: 2,
                     bgcolor: "rgba(139,92,246,0.08)", border: "1px solid rgba(139,92,246,0.25)" }}>
                     <Typography variant="caption" color="text.secondary" fontWeight={600}>
@@ -190,8 +190,8 @@ export default function GoodDeal() {
               </Grid>
 
               {/* Écart + score */}
-              <Box sx={{ mt: 2.5, p: 2.5, borderRadius: 2, bgcolor: "rgba(255,255,255,0.03)",
-                border: "1px solid rgba(255,255,255,0.06)" }}>
+              <Box sx={{ mt: 2.5, p: 2.5, borderRadius: 2, bgcolor: "rgba(var(--ink),0.03)",
+                border: "1px solid rgba(var(--ink),0.06)" }}>
                 <Stack direction="row" justifyContent="space-between" alignItems="center">
                   <Typography variant="body2" color="text.secondary" fontWeight={600}>
                     Écart vs marché
@@ -207,7 +207,7 @@ export default function GoodDeal() {
 
                 {/* Barre de score animée */}
                 <Box sx={{ mt: 2, height: 10, borderRadius: 5,
-                  bgcolor: "rgba(255,255,255,0.06)", overflow: "hidden" }}>
+                  bgcolor: "rgba(var(--ink),0.06)", overflow: "hidden" }}>
                   <Box sx={{
                     height: "100%", width: `${result.score}%`,
                     background: `linear-gradient(90deg, ${verdict.color}, ${verdict.color}80)`,
