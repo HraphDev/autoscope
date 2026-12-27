@@ -8,6 +8,7 @@ import AutoAwesomeRoundedIcon from "@mui/icons-material/AutoAwesomeRounded";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import { predictPrice } from "../api/client";
 import PageHeader from "../components/PageHeader";
+import LiveEstimate from "../components/LiveEstimate";
 
 const TEMPLATES = [
   { label: "Corolla 2019", emoji: "🚗",
@@ -169,6 +170,8 @@ export default function Predict() {
           )}
         </Grid>
       </Grid>
+
+      <LiveEstimate form={form} setForm={setForm} />
     </Box>
   );
 }
