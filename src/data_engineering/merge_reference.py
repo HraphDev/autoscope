@@ -1,4 +1,4 @@
-﻿"""Fusion de cars_clean.csv avec le référentiel vehicules (vehicles_ref)."""
+"""Fusion de cars_clean.csv avec le référentiel vehicules (vehicles_ref)."""
 
 from pathlib import Path
 import sys
@@ -76,6 +76,7 @@ def merge_with_reference(cars, ref):
             how="left",
         )
         covered = cars["model_canonical"].notna().sum()
+        cars["model_canonical"] = cars["model_canonical"].fillna(cars["model"].str.strip())
         log.append(f"Jointure modèle : {covered:,} / {len(cars):,} lignes couvertes")
 
     # 4. Colonnes finales

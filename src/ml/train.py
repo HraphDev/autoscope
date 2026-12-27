@@ -1,4 +1,4 @@
-﻿"""Entraînement AutoScope : 4 algos comparés + MLflow Tracking + Registry."""
+"""Entraînement AutoScope : 4 algos comparés + MLflow Tracking + Registry."""
 
 import json
 import os
@@ -13,6 +13,7 @@ import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import TargetEncoder
 from sklearn.linear_model import Ridge
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.model_selection import train_test_split
@@ -33,6 +34,7 @@ NUM_FEATURES = [
     "accidents_or_damage", "one_owner", "personal_use_only",
 ]
 CAT_FEATURES = ["manufacturer_canonical", "fuel_type", "transmission", "drivetrain"]
+MODEL_FEATURE = ["model_canonical"]
 
 
 def load_data():
@@ -74,7 +76,8 @@ def prepare_xy(df):
             df[col] = np.nan
         df[col] = pd.to_numeric(df[col], errors="coerce")
 
-    X = df[NUM_FEATURES + CAT_FEATURES]
+    df["model_canonical"] = df["model_canonical"].fillna("unknown").astype(str).str.lower().str.strip()
+    X = df[NUM_FEATURES + CAT_FEATURES + MODEL_FEATURE]
     y = df[TARGET]
     print(f"📊 X: {X.shape} | y: {y.shape}")
     return X, y
@@ -92,6 +95,7 @@ def build_preprocessor():
     return ColumnTransformer([
         ("num", num_pipe, NUM_FEATURES),
         ("cat", cat_pipe, CAT_FEATURES),
+        ("model", TargetEncoder(target_type="continuous", random_state=42), MODEL_FEATURE),
     ])
 
 

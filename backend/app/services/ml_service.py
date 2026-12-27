@@ -1,4 +1,4 @@
-﻿"""Service ML : chargement du modèle XGBoost + inférence."""
+"""Service ML : chargement du modèle XGBoost + inférence."""
 
 from pathlib import Path
 import sys
@@ -70,6 +70,7 @@ class MLService:
             "one_owner": float(payload.get("one_owner", 0) or 0),
             "personal_use_only": float(payload.get("personal_use_only", 0) or 0),
             "manufacturer_canonical": str(payload.get("manufacturer", "Unknown")).strip(),
+            "model_canonical": str(payload.get("model", "unknown")).strip().lower(),
             "fuel_type": str(payload.get("fuel_type", "Unknown")).strip(),
             "transmission": str(payload.get("transmission", "Unknown")).strip(),
             "drivetrain": str(payload.get("drivetrain", "Unknown")).strip(),
@@ -79,7 +80,7 @@ class MLService:
         for col, (low, high) in CLIP_BOUNDS.items():
             row[col] = float(np.clip(row[col], low, high))
 
-        df = pd.DataFrame([row])[NUM_FEATURES + CAT_FEATURES]
+        df = pd.DataFrame([row])[NUM_FEATURES + CAT_FEATURES + ["model_canonical"]]
         prediction = model.predict(df)[0]
         return float(prediction)
 
