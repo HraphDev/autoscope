@@ -1,0 +1,95 @@
+/* Le fond et la typographie de base viennent du thème MUI (CssBaseline).
+   Ce fichier ne garde que les réglages que MUI ne gère pas. */
+/* Override Vite default #root max-width: 1280px */
+#root {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+}
+
+html, body {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* dans frontend/src/index.css (ou styles/global.css) */
+  
+
+body {
+  background: radial-gradient(ellipse at top, #0f172a 0%, #0a0e1a 60%) fixed;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* ===== Override Vite default #root max-width ===== */
+#root {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+}
+
+html, body {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+/* ============================================ */
+/* FORCE FULL WIDTH — override tout maxWidth    */
+/* ============================================ */
+
+/* 1) Force le main parent */
+main,
+main > div,
+main > div > div,
+main > div > div > div {
+  max-width: 100% !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* 2) Force tous les enfants de #root */
+#root,
+#root > div,
+#root > div > div {
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+/* 3) Force tous les MuiContainer (si encore présents) */
+.MuiContainer-root {
+  max-width: 100% !important;
+  width: 100% !important;
+  padding-left: 24px !important;
+  padding-right: 24px !important;
+}
+
+/* 4) Force les box du Dashboard à 100% */
+.fade-up,
+.fade-up > div,
+.fade-up > div > div {
+  max-width: 100% !important;
+}
+
+/* 5) Force les Grid MUI container à 100% */
+.MuiGrid-container {
+  width: 100% !important;
+  max-width: 100% !important;
+}

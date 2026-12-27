@@ -13,6 +13,7 @@ export const searchParts = (params) => api.get("/parts/search", { params });
 export const checkCompatibility = (params) => api.get("/parts/compatibility", { params });
 export const marketStats = () => api.get("/market/statistics");
 export const marketMedian = (make) => api.get("/market/median-price", { params: make ? { make } : {} });
+export const marketDashboard = () => api.get("/market/dashboard");
 export const listMakes = (market = "MA") => api.get("/vehicles/makes", { params: { market } });
 export const listModels = (make, market = "MA") => api.get("/vehicles/models", { params: { market, make } });
 export const health = () => api.get("/health");
