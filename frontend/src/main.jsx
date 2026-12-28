@@ -9,11 +9,14 @@ import "@fontsource/space-grotesk/700.css";
 import "./styles/global.css";
 import ThemeMode from "./ThemeMode";
 import App from "./App.jsx";
+import AuthGate from "./components/AuthGate";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <ThemeMode>
-      <App />
+      <AuthGate>
+        <App />
+      </AuthGate>
     </ThemeMode>
   </StrictMode>,
 );

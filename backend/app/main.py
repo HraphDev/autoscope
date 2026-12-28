@@ -1,4 +1,4 @@
-﻿"""Point d'entrée FastAPI AutoScope."""
+"""Point d'entrée FastAPI AutoScope."""
 
 import os
 import sys
@@ -12,6 +12,7 @@ BASE_DIR = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(BASE_DIR))
 
 from backend.app.routers import health, predict, cars, recommendations, parts, market, vehicles
+from backend.app import auth
 
 app = FastAPI(
     title="AutoScope API",
@@ -24,6 +25,8 @@ origins = os.getenv(
     "BACKEND_CORS_ORIGINS", "http://localhost:5173,http://localhost:3000"
 ).split(",")
 
+app.middleware("http")(auth.require_auth)
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
@@ -33,6 +36,7 @@ app.add_middleware(
 )
 
 # Routers
+app.include_router(auth.router)
 app.include_router(health.router)
 app.include_router(predict.router)
 app.include_router(cars.router)

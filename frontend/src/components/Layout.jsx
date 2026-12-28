@@ -1,3 +1,4 @@
+import UserMenu from "./UserMenu";
 import { useThemeMode } from "../ThemeMode";
 import { NavLink, Outlet } from "react-router-dom";
 import { AppBar, Toolbar, Typography, Box, Button } from "@mui/material";
@@ -66,6 +67,7 @@ export default function Layout() {
           <Button onClick={toggle} color="inherit" aria-label="Changer de thème" sx={{ minWidth: 40, fontSize: 20 }}>
             {mode === "dark" ? "☀️" : "🌙"}
           </Button>
+          <UserMenu pages={NAV} />
         </Toolbar>
       </AppBar>
 
