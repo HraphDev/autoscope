@@ -84,3 +84,7 @@ Write-Host "✅ .gitignore créé" -ForegroundColor Green
 !data/processed/**/*.dvc
 !data/interim/*.dvc
 !data/interim/**/*.dvc
+
+.terraform/
+*.tfstate*
+docs/drift_report.html

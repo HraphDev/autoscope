@@ -1,4 +1,4 @@
-﻿services:
+services:
   postgres:
     image: postgres:16-alpine
     container_name: autoscope-postgres
@@ -57,6 +57,8 @@
       MLFLOW_TRACKING_URI: http://mlflow:5000
       PREFECT_API_URL: http://prefect-server:4200/api
       MODEL_PATH: /app/models/price_model.joblib
+      JWT_SECRET: ${JWT_SECRET}
+      BACKEND_CORS_ORIGINS: http://localhost:3000,http://localhost:5173
     volumes:
       - ./models:/app/models
       - ./data:/app/data
@@ -101,6 +103,8 @@
       GF_SECURITY_ADMIN_PASSWORD: admin
     volumes:
       - grafana_data:/var/lib/grafana
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/dashboards:ro
     depends_on:
       - prometheus
     networks:

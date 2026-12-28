@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: backend}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: backend}}
+  template:
+    metadata: {labels: {app: backend}}
+    spec:
+      containers:
+        - name: backend
+          image: autoscope-backend-k8s:1.0
+          imagePullPolicy: IfNotPresent
+          ports: [{containerPort: 8000}]
+          env:
+            - {name: DB_PASSWORD, valueFrom: {secretKeyRef: {name: autoscope-secrets, key: db-password}}}
+            - {name: DATABASE_URL, value: "postgresql://autoscope_user:$(DB_PASSWORD)@postgres:5432/autoscope"}
+            - {name: JWT_SECRET, valueFrom: {secretKeyRef: {name: autoscope-secrets, key: jwt-secret}}}
+            - {name: BACKEND_CORS_ORIGINS, value: "http://localhost:3000"}
+          readinessProbe: {httpGet: {path: /health, port: 8000}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: backend}
+spec:
+  selector: {app: backend}
+  ports: [{port: 8000}]

@@ -1,0 +1,3 @@
+apiVersion: 1
+providers:
+  - {name: autoscope, type: file, options: {path: /var/lib/dashboards}}
