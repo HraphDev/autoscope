@@ -88,3 +88,6 @@ Write-Host "✅ .gitignore créé" -ForegroundColor Green
 .terraform/
 *.tfstate*
 docs/drift_report.html
+
+.venv-feast/
+feature_store/data/
